@@ -1,0 +1,90 @@
+﻿@model IEnumerable<FurniWebApplication.Models.Product>
+@{
+    ViewData["Title"] = "Shop";
+}
+
+
+<div class="hero">
+    <div class="container">
+        <div class="row justify-content-between">
+            <div class="col-lg-5">
+                <div class="intro-excerpt">
+                    <h1>Shop</h1>
+                    <p class="mb-4">Browse our collection of premium furniture.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="untree_co-section product-section before-footer-section">
+    <div class="container">
+
+        
+        <div class="row mb-4">
+            <div class="col-12">
+                <a asp-controller="Shop" asp-action="Index"
+                   class="btn @(ViewBag.CurrentCategory == null ? "btn-dark" : "btn-outline-dark") me-2">
+                    All
+                </a>
+                <a asp-controller="Shop" asp-action="Index" asp-route-category="Chair"
+                   class="btn @(ViewBag.CurrentCategory == "Chair" ? "btn-dark" : "btn-outline-dark") me-2">
+                    Chair
+                </a>
+                <a asp-controller="Shop" asp-action="Index" asp-route-category="Sofa"
+                   class="btn @(ViewBag.CurrentCategory == "Sofa" ? "btn-dark" : "btn-outline-dark") me-2">
+                    Sofa
+                </a>
+                <a asp-controller="Shop" asp-action="Index" asp-route-category="Table"
+                   class="btn @(ViewBag.CurrentCategory == "Table" ? "btn-dark" : "btn-outline-dark") me-2">
+                    Table
+                </a>
+                <a asp-controller="Shop" asp-action="Index" asp-route-category="Bed"
+                   class="btn @(ViewBag.CurrentCategory == "Bed" ? "btn-dark" : "btn-outline-dark") me-2">
+                    Bed
+                </a>
+                <a asp-controller="Shop" asp-action="Index" asp-route-category="Storage"
+                   class="btn @(ViewBag.CurrentCategory == "Storage" ? "btn-dark" : "btn-outline-dark") me-2">
+                    Storage
+                </a>
+            </div>
+        </div>
+        <br /><br /><br /><br />
+        
+        <div class="row">
+            @if (!Model.Any())
+            {
+                <div class="col-12 text-center">
+                    <p>No products found in this category.</p>
+                </div>
+            }
+            else
+            {
+                @foreach (var product in Model)
+                {
+                    <div class="col-12 col-md-4 col-lg-3 mb-5">
+                        <a class="product-item" asp-controller="Cart" asp-action="Add" asp-route-id="@product.Id">
+                            @if (!string.IsNullOrEmpty(product.ImageUrl))
+                            {
+                                <img src="@product.ImageUrl" class="img-fluid product-thumbnail"
+                                     style="width:100%; object-fit:contain;">
+                            }
+                            else
+                            {
+                                <img src="~/images/product-1.png" class="img-fluid product-thumbnail"
+                                     style="width:100%; object-fit:contain;">
+                            }
+                            <h3 class="product-title">@product.Name</h3>
+                            <strong class="product-price">$@product.Price</strong>
+                            <span class="icon-cross">
+                                <img src="~/images/cross.svg" class="img-fluid">
+                            </span>
+                        </a>
+                    </div>
+                }
+            }
+        </div>
+
+    </div>
+</div>

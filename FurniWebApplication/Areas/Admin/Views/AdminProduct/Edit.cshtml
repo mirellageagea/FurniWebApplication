@@ -1,0 +1,82 @@
+﻿@model FurniWebApplication.Models.Product
+@{
+    ViewData["Title"] = "Edit Product";
+}
+
+<div class="card stat-card">
+    <div class="card-body">
+        <h5 class="card-title mb-4">Edit Product</h5>
+
+        <form method="post" enctype="multipart/form-data" asp-action="Edit">
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+            <input asp-for="Id" hidden />
+            <input asp-for="ImageUrl" hidden />
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Price" class="form-label"></label>
+                    <input asp-for="Price" class="form-control" />
+                    <span asp-validation-for="Price" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Stock" class="form-label">Stock Quantity</label>
+                    <input asp-for="Stock" class="form-control" />
+                    <span asp-validation-for="Stock" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Category" class="form-label"></label>
+                <select asp-for="Category" class="form-control">
+                    <option value="">-- Select Category --</option>
+                    <option value="Chair">Chair</option>
+                    <option value="Sofa">Sofa</option>
+                    <option value="Table">Table</option>
+                    <option value="Bed">Bed</option>
+                    <option value="Storage">Storage</option>
+                </select>
+                <span asp-validation-for="Category" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Current Image</label><br />
+                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                {
+                    <img src="@Model.ImageUrl"
+                         style="width:100px; height:100px; object-fit:contain;"
+                         class="mb-2 rounded" />
+                }
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Upload New Image (optional)</label>
+                <input type="file" name="imageFile" class="form-control"
+                       accept="image/*" />
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-check-circle"></i> Update
+            </button>
+            <a asp-area="Admin" asp-controller="AdminProduct" asp-action="Index"
+               class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        <partial name="_ValidationScriptsPartial" />
+    }
+}

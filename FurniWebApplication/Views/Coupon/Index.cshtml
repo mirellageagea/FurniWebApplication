@@ -1,0 +1,66 @@
+﻿@model IEnumerable<FurniWebApplication.Models.Coupon>
+@{
+    ViewData["Title"] = "Coupons";
+}
+
+<div class="container p-3">
+    <div class="row pt-4">
+        <div class="col-6">
+            <h2 class="text-primary">Coupon List</h2>
+        </div>
+        <div class="col-6 text-end">
+            <a asp-controller="Coupon" asp-action="Create" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> &nbsp; Add New Coupon
+            </a>
+        </div>
+    </div>
+    <br />
+
+    <table class="table table-bordered table-striped" style="width:100%">
+        <thead>
+            <tr>
+                <th>Code</th>
+                <th>Discount %</th>
+                <th>Expiry Date</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var obj in Model)
+            {
+                <tr>
+                    <td width="25%">
+                        <strong>@obj.Code</strong>
+                    </td>
+                    <td width="20%">@obj.DiscountPercent%</td>
+                    <td width="20%">@obj.ExpiryDate.ToString("MMM dd, yyyy")</td>
+                    <td width="15%">
+                        @if (obj.IsActive && obj.ExpiryDate >= DateTime.Now)
+                        {
+                            <span class="badge bg-success">Active</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Inactive</span>
+                        }
+                    </td>
+                    <td>
+                        <div class="w-75 btn-group" role="group">
+                            <a asp-controller="Coupon" asp-action="Edit"
+                               asp-route-id="@obj.Id"
+                               class="btn btn-primary mx-2">
+                                <i class="bi bi-pencil-square"></i> Edit
+                            </a>
+                            <a asp-controller="Coupon" asp-action="Delete"
+                               asp-route-id="@obj.Id"
+                               class="btn btn-danger mx-2">
+                                <i class="bi bi-trash-fill"></i> Delete
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

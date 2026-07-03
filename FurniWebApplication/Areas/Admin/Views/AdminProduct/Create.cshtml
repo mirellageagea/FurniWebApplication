@@ -1,0 +1,104 @@
+﻿@model FurniWebApplication.Models.Product
+@{
+    ViewData["Title"] = "Add Product";
+}
+
+<div class="card stat-card">
+    <div class="card-body">
+        <h5 class="card-title mb-4">Add New Product</h5>
+
+        <form method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Price" class="form-label"></label>
+                    <input asp-for="Price" class="form-control" />
+                    <span asp-validation-for="Price" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Stock" class="form-label">Stock Quantity</label>
+                    <input asp-for="Stock" class="form-control" />
+                    <span asp-validation-for="Stock" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Category" class="form-label"></label>
+                <select asp-for="Category" class="form-control">
+                    <option value="">-- Select Category --</option>
+                    <option value="Chair">Chair</option>
+                    <option value="Sofa">Sofa</option>
+                    <option value="Table">Table</option>
+                    <option value="Bed">Bed</option>
+                    <option value="Storage">Storage</option>
+                </select>
+                <span asp-validation-for="Category" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Choose Existing Image</label>
+                <select name="selectedImageUrl" class="form-control"
+                        onchange="previewExisting(this)">
+                    <option value="">-- Select existing image --</option>
+                    <option value="/images/product-1.png">product-1 (Nordic Chair)</option>
+                    <option value="/images/product-2.png">product-2 (Kruzo Aero)</option>
+                    <option value="/images/product-3.png">product-3 (Ergonomic Chair)</option>
+                    <option value="/images/couch.png">couch</option>
+                    <option value="/images/sofa.png">sofa</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Or Upload New Image</label>
+                <input type="file" name="imageFile" class="form-control"
+                       accept="image/*" onchange="previewUpload(this)" />
+            </div>
+
+            <div class="mb-3">
+                <img id="imagePreview" src="" style="width:150px; display:none;"
+                     class="rounded" />
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-check-circle"></i> Create
+            </button>
+            <a asp-area="Admin" asp-controller="AdminProduct" asp-action="Index"
+               class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function previewExisting(select) {
+            var url = select.value;
+            if (url) {
+                document.getElementById('imagePreview').src = url;
+                document.getElementById('imagePreview').style.display = 'block';
+            }
+        }
+        function previewUpload(input) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    document.getElementById('imagePreview').src = e.target.result;
+                    document.getElementById('imagePreview').style.display = 'block';
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+}

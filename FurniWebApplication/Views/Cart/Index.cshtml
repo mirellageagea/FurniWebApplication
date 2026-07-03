@@ -1,0 +1,141 @@
+﻿@{
+    ViewData["Title"] = "Cart";
+}
+
+<div class="hero">
+    <div class="container">
+        <div class="row justify-content-between">
+            <div class="col-lg-5">
+                <div class="intro-excerpt">
+                    <h1>Cart</h1>
+                </div>
+            </div>
+            <div class="col-lg-7"></div>
+        </div>
+    </div>
+</div>
+
+<div class="untree_co-section before-footer-section">
+    <div id="error-message"></div>
+    <div class="container">
+       
+        <div id="cart-component">
+            @await Component.InvokeAsync("Cart")
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+
+        function attachCartHandlers() {
+            document.querySelectorAll('.cart-action').forEach(function (btn) {
+                btn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    var id = this.getAttribute('data-id');
+                    var action = this.getAttribute('data-action');
+                    var url = '/Cart/Ajax' + action.charAt(0).toUpperCase() +
+                        action.slice(1) + '/' + id;
+
+                    fetch(url)
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                if (data.removed) {
+                                    
+                                    var row = document.getElementById('cart-item-' + id);
+                                    if (row) row.remove();
+
+                                   
+                                    var tbody = document.querySelector('tbody');
+                                    if (tbody && tbody.children.length === 0) {
+                                        document.getElementById('cart-component')
+                                            .innerHTML = '<div class="text-center py-4"><h5>Your cart is empty</h5><a href="/Shop" class="btn btn-black mt-2">Continue Shopping</a></div>';
+                                    }
+                                } else {
+                                    
+                                    var qtyInput = document.getElementById('qty-' + id);
+                                    if (qtyInput) qtyInput.value = data.newQuantity;
+
+                                   
+                                    var subtotal = document.getElementById('subtotal-' + id);
+                                    if (subtotal) subtotal.innerText = '$' + data.newSubtotal;
+                                }
+
+                              
+                                var total = document.getElementById('cart-total');
+                                var finalTotal = document.getElementById('cart-final-total');
+                                if (total) total.innerText = '$' + data.newTotal;
+                                if (finalTotal) finalTotal.innerText = '$' + data.newTotal;
+
+                               
+                                var badge = document.querySelector('.cart-count-badge');
+                                if (data.cartCount > 0) {
+                                    if (badge) badge.innerText = data.cartCount;
+                                } else {
+                                    if (badge) badge.remove();
+                                }
+
+                               
+                                if (action === 'decrease') {
+                                    var increaseBtn = document.querySelector(
+                                        `a[data-id="${id}"][data-action="increase"]`);
+                                    if (increaseBtn) {
+                                        increaseBtn.style.pointerEvents = '';
+                                        increaseBtn.style.opacity = '';
+                                    }
+                                }
+
+                            } else {
+                              
+                                alert(data.message);
+
+                                
+                                var qtyInput = document.getElementById('qty-' + id);
+                                if (qtyInput && data.currentQuantity) {
+                                    qtyInput.value = data.currentQuantity;
+                                }
+
+                                
+                                var increaseBtn = document.querySelector(
+                                    `a[data-id="${id}"][data-action="increase"]`);
+                                if (increaseBtn) {
+                                    increaseBtn.style.pointerEvents = 'none';
+                                    increaseBtn.style.opacity = '0.4';
+                                }
+                            }
+                        })
+                        .catch(error => console.error('Error:', error));
+                });
+            });
+        }
+
+        
+        attachCartHandlers();
+
+        
+        var couponBtn = document.getElementById('applyCouponCartBtn');
+        if (couponBtn) {
+            couponBtn.addEventListener('click', function () {
+                var code = document.getElementById('coupon').value.trim();
+                if (!code) {
+                    alert('Please enter a coupon code.');
+                    return;
+                }
+                fetch('/Cart/ValidateCoupon?couponCode=' + encodeURIComponent(code))
+                    .then(response => response.json())
+                    .then(data => {
+                        var msgDiv = document.getElementById('couponCartMessage');
+                        if (data.valid) {
+                            msgDiv.className = 'mt-2 text-success';
+                            msgDiv.innerText = '✅ Coupon valid! You will save $' +
+                                data.discount + ' at checkout.';
+                        } else {
+                            msgDiv.className = 'mt-2 text-danger';
+                            msgDiv.innerText = '❌ ' + data.message;
+                        }
+                    });
+            });
+        }
+    </script>
+}

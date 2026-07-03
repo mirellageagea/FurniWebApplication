@@ -1,0 +1,54 @@
+﻿@model FurniWebApplication.Models.Coupon
+@{
+    ViewData["Title"] = "Delete Coupon";
+}
+
+<div class="card stat-card">
+    <div class="card-body">
+        <h5 class="card-title mb-4 text-danger">Delete Coupon</h5>
+
+        <form method="post" asp-action="DeletePost">
+            <input asp-for="Id" hidden />
+
+            <table class="table table-bordered w-50">
+                <tr>
+                    <th>Code</th>
+                    <td><strong>@Model.Code</strong></td>
+                </tr>
+                <tr>
+                    <th>Discount</th>
+                    <td>@Model.DiscountPercent%</td>
+                </tr>
+                <tr>
+                    <th>Expiry Date</th>
+                    <td>@Model.ExpiryDate.ToString("MMM dd, yyyy")</td>
+                </tr>
+                <tr>
+                    <th>Status</th>
+                    <td>
+                        @if (Model.IsActive)
+                        {
+                            <span class="badge bg-success">Active</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Inactive</span>
+                        }
+                    </td>
+                </tr>
+            </table>
+
+            <div class="alert alert-danger mt-3">
+                ⚠️ Are you sure you want to delete coupon
+                <strong>@Model.Code</strong>?
+                This action cannot be undone.
+            </div>
+
+            <button type="submit" class="btn btn-danger">
+                <i class="bi bi-trash-fill"></i> Yes, Delete
+            </button>
+            <a asp-area="Admin" asp-controller="AdminCoupon" asp-action="Index"
+               class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>

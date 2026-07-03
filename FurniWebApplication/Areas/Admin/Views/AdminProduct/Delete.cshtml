@@ -1,0 +1,53 @@
+﻿@model FurniWebApplication.Models.Product
+@{
+    ViewData["Title"] = "Delete Product";
+}
+
+<div class="card stat-card">
+    <div class="card-body">
+        <h5 class="card-title mb-4 text-danger">Delete Product</h5>
+
+        <form method="post" asp-action="DeletePost">
+            <input asp-for="Id" hidden />
+
+            <div class="mb-3">
+                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                {
+                    <img src="@Model.ImageUrl"
+                         style="width:150px; height:150px; object-fit:contain;"
+                         class="rounded mb-3" />
+                }
+            </div>
+
+            <table class="table table-bordered w-50">
+                <tr>
+                    <th>Name</th>
+                    <td>@Model.Name</td>
+                </tr>
+                <tr>
+                    <th>Category</th>
+                    <td>@Model.Category</td>
+                </tr>
+                <tr>
+                    <th>Price</th>
+                    <td>$@Model.Price</td>
+                </tr>
+                <tr>
+                    <th>Stock</th>
+                    <td>@Model.Stock</td>
+                </tr>
+            </table>
+
+            <div class="alert alert-danger mt-3">
+                ⚠️ Are you sure you want to delete <strong>@Model.Name</strong>?
+                This action cannot be undone.
+            </div>
+
+            <button type="submit" class="btn btn-danger">
+                <i class="bi bi-trash-fill"></i> Yes, Delete
+            </button>
+            <a asp-area="Admin" asp-controller="AdminProduct" asp-action="Index"
+               class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,143 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Furni Admin</title>
+    <link href="~/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet" />
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .sidebar {
+            min-height: 100vh;
+            background-color: #1a1a2e;
+            padding: 0;
+        }
+
+        .sidebar-brand {
+            padding: 20px;
+            background-color: #16213e;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+            display: block;
+        }
+
+            .sidebar-brand span {
+                color: #e94560;
+            }
+
+        .sidebar .nav-link {
+            color: #a8a8b3;
+            padding: 12px 20px;
+            border-radius: 0;
+            transition: all 0.3s;
+        }
+
+            .sidebar .nav-link:hover,
+            .sidebar .nav-link.active {
+                background-color: #16213e;
+                color: white;
+                border-left: 3px solid #e94560;
+            }
+
+            .sidebar .nav-link i {
+                margin-right: 10px;
+                width: 20px;
+            }
+
+        .main-content {
+            padding: 30px;
+        }
+
+        .stat-card {
+            border-radius: 10px;
+            border: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            opacity: 0.8;
+        }
+
+        .top-navbar {
+            background-color: white;
+            padding: 15px 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+
+           
+            <div class="col-md-2 sidebar p-0">
+                <a class="sidebar-brand" asp-area="Admin"
+                   asp-controller="Dashboard" asp-action="Index">
+                    Furni<span>.</span> Admin
+                </a>
+                <nav class="nav flex-column mt-3">
+                    <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Dashboard" ? "active" : "")"
+                       asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                        <i class="bi bi-speedometer2"></i> Dashboard
+                    </a>
+                    <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "AdminProduct" ? "active" : "")"
+                       asp-area="Admin" asp-controller="AdminProduct" asp-action="Index">
+                        <i class="bi bi-box-seam"></i> Products
+                    </a>
+                    <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "AdminCoupon" ? "active" : "")"
+                       asp-area="Admin" asp-controller="AdminCoupon" asp-action="Index">
+                        <i class="bi bi-tag"></i> Coupons
+                    </a>
+                    <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "AdminUser" ? "active" : "")"
+                       asp-area="Admin" asp-controller="AdminUser" asp-action="Index">
+                        <i class="bi bi-people"></i> Users
+                    </a>
+                    <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "AdminOrder" ? "active" : "")"
+                       asp-area="Admin" asp-controller="AdminOrder" asp-action="Index">
+                        <i class="bi bi-receipt"></i> Daily Summary
+                    </a>
+                    <hr style="border-color:#a8a8b3; margin: 10px 20px;" />
+                    <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">
+                        <i class="bi bi-arrow-left-circle"></i> Back to Website
+                    </a>
+
+
+                    <form asp-area="Identity" asp-page="/Account/Logout" method="post">
+                        <input type="hidden" name="returnUrl" value="/" />
+                        <button type="submit"
+                                class="nav-link btn btn-link text-start w-100"
+                                style="color:#a8a8b3;">
+                            <i class="bi bi-box-arrow-right"></i> Logout
+                        </button>
+                    </form>
+                </nav>
+            </div>
+
+           
+            <div class="col-md-10 p-0">
+                <div class="top-navbar d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">@ViewData["Title"]</h5>
+                    <span class="text-muted">
+                        <i class="bi bi-person-circle"></i> @User.Identity?.Name
+                    </span>
+                </div>
+                <div class="main-content">
+                    @RenderBody()
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="~/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

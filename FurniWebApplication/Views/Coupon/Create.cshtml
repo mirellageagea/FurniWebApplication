@@ -1,0 +1,61 @@
+﻿@model FurniWebApplication.Models.Coupon
+@{
+    ViewData["Title"] = "Create Coupon";
+}
+
+<form method="post">
+    <div class="border p-3 mt-4">
+        <div class="row pb-2">
+            <h2 class="text-primary">Add New Coupon</h2>
+            <hr />
+        </div>
+
+        <div asp-validation-summary="All"></div>
+
+        <div class="mb-3">
+            <label asp-for="Code">Coupon Code</label>
+            <input asp-for="Code" class="form-control"
+                   placeholder="e.g. SUMMER20" />
+            <span asp-validation-for="Code" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="DiscountPercent">Discount Percentage</label>
+            <div class="input-group">
+                <input asp-for="DiscountPercent" class="form-control"
+                       placeholder="e.g. 20" />
+                <span class="input-group-text">%</span>
+            </div>
+            <span asp-validation-for="DiscountPercent" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ExpiryDate">Expiry Date</label>
+            <input asp-for="ExpiryDate" type="date" class="form-control" />
+            <span asp-validation-for="ExpiryDate" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <div class="form-check">
+                <input asp-for="IsActive" class="form-check-input" />
+                <label asp-for="IsActive" class="form-check-label">
+                    Active
+                </label>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:150px">
+            <i class="bi bi-check-circle"></i> Create
+        </button>
+        <a asp-controller="Coupon" asp-action="Index"
+           class="btn btn-secondary" style="width:150px">
+            Back to List
+        </a>
+    </div>
+</form>
+
+@section Scripts {
+    @{
+        <partial name="_ValidationScriptsPartial" />
+    }
+}

@@ -1,0 +1,40 @@
+﻿@model FurniWebApplication.Models.Coupon
+@{
+    ViewData["Title"] = "Delete Coupon";
+}
+
+<form method="post" asp-action="DeletePost">
+    <input asp-for="Id" hidden />
+    <div class="border p-3 mt-4">
+        <div class="row pb-2">
+            <h2 class="text-primary">Delete Coupon</h2>
+            <hr />
+        </div>
+
+        <div asp-validation-summary="All"></div>
+
+        <div class="mb-3">
+            <label asp-for="Code">Coupon Code</label>
+            <input asp-for="Code" disabled class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="DiscountPercent">Discount Percentage</label>
+            <div class="input-group">
+                <input asp-for="DiscountPercent" disabled class="form-control" />
+                <span class="input-group-text">%</span>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ExpiryDate">Expiry Date</label>
+            <input asp-for="ExpiryDate" type="date" disabled class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-danger" style="width:150px">Delete</button>
+        <a asp-controller="Coupon" asp-action="Index"
+           class="btn btn-secondary" style="width:150px">
+            Back to List
+        </a>
+    </div>
+</form>
